@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections.abc import Iterator
@@ -40,7 +41,7 @@ class Exporter:
         self.token = token
         self.export_dir = export_dir
 
-    def api(self, path: str, base=QS_API, **kwargs):
+    def api(self, path: str, base: str = QS_API, **kwargs) -> requests.Response:
         r = requests.get(
             base + path,
             headers={'Authorization': f'Bearer {self.token}'},
@@ -172,7 +173,7 @@ def main() -> None:
     ex.run()
 
 
-def make_parser():
+def make_parser() -> argparse.ArgumentParser:
     p = cli.make_parser(
         description='Export/takeout for your personal Emfit QS sleep data',
         params=['username', 'password'],
