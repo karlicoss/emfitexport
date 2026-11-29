@@ -27,7 +27,7 @@ Homepage = "https://github.com/karlicoss/emfitexport"
 
 [project.optional-dependencies]
 dal = [
-    "koncurrent",
+    "koncurrent>=0.3.20261128",
 ]
 export = [
     "requests",
