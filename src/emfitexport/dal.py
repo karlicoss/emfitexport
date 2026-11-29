@@ -293,10 +293,7 @@ def _process_path(path: Path) -> Emfit:
 
 
 class DAL:
-    def __init__(self, export_path: Path | Sequence[Path | str], *, executor: Executor | None = None) -> None:
-        """
-        executor: same as setting the executor attribute later, kept for backwards compatibility.
-        """
+    def __init__(self, export_path: Path | Sequence[Path | str]) -> None:
         # TODO maybe rename to 'sources' (while preserving backwards compatibility?)
         if isinstance(export_path, Path):
             # legacy behaviour -- initially DAL was just taking export_path: Path here
@@ -313,7 +310,7 @@ class DAL:
 
         # where to parse the files -- None means koncurrent's shared default, serial unless configured otherwise
         # set these before iterating to override, e.g. dal.executor = ThreadPoolExecutor(4)
-        self.executor: Executor | None = executor
+        self.executor: Executor | None = None
         self.buffersize: int | None = None  # None: twice the executor's number of workers, or 1 when running serially
 
     def sleeps(self) -> Iterator[Emfit | Exception]:
@@ -333,8 +330,8 @@ if not TYPE_CHECKING:
     log = logger  # legacy name, was used at HPI at some point, so keeping for backwards compat
 
     # legacy function, used to be called from HPI. keeping for bwd compatibility
-    def sleeps(path: Path, *, executor: Executor | None = None) -> Iterator[Emfit | Exception]:
-        return DAL(export_path=path, executor=executor).sleeps()
+    def sleeps(path: Path) -> Iterator[Emfit | Exception]:
+        return DAL(export_path=path).sleeps()
 
 
 def demo(dal: DAL) -> None:

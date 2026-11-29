@@ -1,5 +1,4 @@
 import json
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -179,11 +178,3 @@ def test_sleeps_continue_after_bad_file(tmp_path: Path) -> None:
     assert isinstance(before, Emfit)
     assert isinstance(error, Exception)
     assert isinstance(after, Emfit)
-
-
-def test_hpi_backwards_compatibility() -> None:
-    """
-    Passing executor= to the constructor still works.
-    """
-    with ThreadPoolExecutor(max_workers=2) as executor:
-        DAL([], executor=executor)
